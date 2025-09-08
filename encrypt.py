@@ -58,13 +58,13 @@ def encrypt_file(file, path, des):
         ba = base64.b64encode(file.encode()).decode().strip().replace('\n', '').replace('\\', '').replace('/', '')
     else:
         ba = file
-    if os.path.isfile(os.path.join(path, ba+'.zst')):
+    if os.path.isfile(os.path.join(path, ba+'.7z')):
         return 1
-    temp = '''7za.exe a -m0=zstd -mx1 -mhe=on -pwoshiyy00 -aoa "''' + ba + '''.zst" "''' + path + '''/''' + file + '''"'''
+    temp = '''7z.exe a  -t7z -m0=zstd -mx1 -mhe=on -pwoshiyy00 -aoa "''' + ba + '''.7z" "''' + path + '''/''' + file + '''"'''
     if des:
-        if os.path.isfile(os.path.join(des, ba + '.zst')):
+        if os.path.isfile(os.path.join(des, ba + '.7z')):
             return 1
-        temp = '''7za.exe a -m0=zstd -mx1 -mhe=on -pwoshiyy00 -aoa "''' + des + '''/''' + ba + '''.zst" "''' + path + '''/''' + file + '''"'''
+        temp = '''7z.exe a  -t7z -m0=zstd -mx1 -mhe=on -pwoshiyy00 -aoa "''' + des + '''/''' + ba + '''.7z" "''' + path + '''/''' + file + '''"'''
     process = subprocess.Popen(temp, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     exitcode = process.wait()
     if exitcode != 0:
@@ -100,9 +100,9 @@ def conduct_main2():
 
 def decrypt_file(file, path, des):
     text = ""
-    temp = '''7za.exe x -pwoshiyy00 -aoa "''' + path + '''/''' + file + '''"'''
+    temp = '''7z.exe x -pwoshiyy00 -aoa "''' + path + '''/''' + file + '''"'''
     if des:
-        temp = '''7za.exe x -pwoshiyy00 -aoa "''' + path + '''/''' + file + '''" -o"''' + des + '''"'''
+        temp = '''7z.exe x -pwoshiyy00 -aoa "''' + path + '''/''' + file + '''" -o"''' + des + '''"'''
     process = subprocess.Popen(temp, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     exitcode = process.wait()
     if exitcode != 0:
