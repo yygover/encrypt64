@@ -60,11 +60,11 @@ def encrypt_file(file, path, des):
         ba = file
     if os.path.isfile(os.path.join(path, ba+'.7z')):
         return 1
-    temp = '''7z.exe a  -t7z -m0=zstd -mx1 -mhe=on -pwoshiyy00 -aoa "''' + ba + '''.7z" "''' + path + '''/''' + file + '''"'''
+    temp = '''7z.exe a  -t7z -m0=zstd -mx8 -mhe=on -pwoshiyy00 -aoa "''' + ba + '''.7z" "''' + path + '''/''' + file + '''"'''
     if des:
         if os.path.isfile(os.path.join(des, ba + '.7z')):
             return 1
-        temp = '''7z.exe a  -t7z -m0=zstd -mx1 -mhe=on -pwoshiyy00 -aoa "''' + des + '''/''' + ba + '''.7z" "''' + path + '''/''' + file + '''"'''
+        temp = '''7z.exe a  -t7z -m0=zstd -mx8 -mhe=on -pwoshiyy00 -aoa "''' + des + '''/''' + ba + '''.7z" "''' + path + '''/''' + file + '''"'''
     process = subprocess.Popen(temp, shell=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     exitcode = process.wait()
     if exitcode != 0:
